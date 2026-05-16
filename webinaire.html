@@ -1,0 +1,576 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills Edition - Webinaire 3 LN-IA</title>
+  <meta name="description" content="Webinaire 3 LAB-NUMERIQUE-IA : produire des Skills IA et des documents editoriaux augmentes.">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #657184;
+      --line: #d8dde7;
+      --paper: #f7f3ea;
+      --panel: #ffffff;
+      --brand: #0f3f5f;
+      --accent: #b9852c;
+      --soft: #e9eef5;
+      --good: #1d6f5b;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(247, 243, 234, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      max-width: 1180px;
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brandmark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .brandmark img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .navlinks a {
+      text-decoration: none;
+    }
+
+    .hero {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      min-height: calc(100vh - 64px);
+      margin: 0 auto;
+      padding: 56px 22px 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.78fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .eyebrow {
+      color: #f2cc83;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 86px);
+      line-height: 0.95;
+      letter-spacing: 0;
+      max-width: 900px;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 24px 0 0;
+      font-size: 20px;
+      color: #e9f1f5;
+    }
+
+    .meta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 9px 12px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-media {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-media img {
+      width: min(100%, 420px);
+      max-height: calc(100vh - 126px);
+      object-fit: contain;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #fff;
+    }
+
+    section {
+      padding: 70px 22px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .skill {
+      min-height: 138px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .skill strong {
+      display: block;
+      color: var(--brand);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .skill span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .program {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .phase {
+      border-left: 5px solid var(--accent);
+      background: var(--soft);
+      padding: 22px;
+      min-height: 260px;
+    }
+
+    .phase h3,
+    .atelier h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      color: var(--brand);
+    }
+
+    .phase ul,
+    .atelier ul {
+      margin: 14px 0 0;
+      padding-left: 20px;
+      color: var(--ink);
+    }
+
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .atelier {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 260px;
+    }
+
+    .gallery {
+      background: #eef2f4;
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    figure {
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    figure img {
+      width: 100%;
+      aspect-ratio: 1055 / 1491;
+      object-fit: cover;
+      background: #f3f3f3;
+    }
+
+    figcaption {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .deliverables {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .quote {
+      background: var(--brand);
+      color: #fff;
+      padding: 28px;
+      border-radius: 8px;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .deliverable-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .deliverable-list div {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .deliverable-list strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      padding: 34px 22px;
+      color: #dce8ee;
+      background: #0b2639;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner,
+      .timeline,
+      .deliverables {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        min-height: auto;
+      }
+
+      .skills-grid,
+      .atelier-grid,
+      .poster-grid,
+      .deliverable-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .navlinks {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .hero-inner {
+        padding-top: 38px;
+      }
+
+      .skills-grid,
+      .atelier-grid,
+      .poster-grid,
+      .deliverable-list {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 50px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navigation principale">
+      <div class="brandmark">
+        <img src="logo-LN-IA.png" alt="Logo LN-IA">
+        <span>LAB-NUMERIQUE-IA</span>
+      </div>
+      <div class="navlinks">
+        <a href="#skills">Skills</a>
+        <a href="#programme">Programme</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#affiches">Affiches</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Webinaire 3 - Mardi 19 mai 2026</p>
+          <h1>Skills Edition</h1>
+          <p class="lead">Produire des Skills IA et des documents editoriaux augmentes : guides, visuels, PDF, EPUB, Kindle et packs reutilisables.</p>
+          <div class="meta" aria-label="Informations principales">
+            <span class="pill">LAB-NUMERIQUE-IA / LN-IA</span>
+            <span class="pill">Atelier pratique</span>
+            <span class="pill">Apprendre en produisant</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/affiches/affiche-06-ln-ia-edition.png" alt="Affiche LN-IA Skills Edition">
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Une famille de Skills a reproduire ensemble</h2>
+          <p>Chaque Skill transforme une competence en methode reutilisable, avec entrees, sorties, workflow et controle qualite.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill"><strong>Skill Docs</strong><span>Guides Word, dossiers pro et supports pedagogiques.</span></div>
+          <div class="skill"><strong>Skill PDF</strong><span>Nettoyage, export, partage et archivage lisible.</span></div>
+          <div class="skill"><strong>Skill PPTX</strong><span>Presentations, pitch decks et supports de cours.</span></div>
+          <div class="skill"><strong>Skill HTML</strong><span>Pages ressources, mini-sites et landing pages.</span></div>
+          <div class="skill"><strong>Skill XLSX</strong><span>Tableaux de suivi, budgets et grilles d'evaluation.</span></div>
+          <div class="skill"><strong>Skill Ebook</strong><span>EPUB, PDF, Kindle et structure de livre numerique.</span></div>
+          <div class="skill"><strong>Skill Visuel</strong><span>Affiches, fiches synthese, couvertures et infographies.</span></div>
+          <div class="skill"><strong>Skill Edition</strong><span>Assemblage du guide, du visuel, de l'ebook et du pack publiable.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programme" class="program">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Programme en deux parties</h2>
+          <p>Une premiere partie pour installer la vision LN-IA, puis un atelier pour produire une preuve concrete.</p>
+        </div>
+        <div class="timeline">
+          <article class="phase">
+            <h3>Partie 1 - LAB-NUMERIQUE-IA et catalogue Skills</h3>
+            <p>Presenter le laboratoire, la logique des Skills IA et les formats a reproduire ensemble.</p>
+            <ul>
+              <li>Vision : apprendre en produisant.</li>
+              <li>Difference entre prompt, workflow et Skill IA.</li>
+              <li>Catalogue : Docs, PDF, PPTX, HTML, XLSX, Ebook, Visuel, Edition.</li>
+              <li>Passage de l'idee au pack versionnable.</li>
+            </ul>
+          </article>
+          <article class="phase">
+            <h3>Partie 2 - Atelier Skills Edition</h3>
+            <p>Transformer un contenu source en support editorial visuel et base ebook.</p>
+            <ul>
+              <li>Brief editorial.</li>
+              <li>Fiche visuelle et prompt image.</li>
+              <li>Prototype couverture, sommaire, page interieure.</li>
+              <li>Preparation EPUB, PDF, Kindle et metadata KDP.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="atelier">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>L'atelier : optimiser une production edition visuelle</h2>
+          <p>Le fichier source devient une sequence de production claire : cadrage, visuel, ebook, verification.</p>
+        </div>
+        <div class="atelier-grid">
+          <article class="atelier">
+            <h3>1. Cadrer</h3>
+            <ul>
+              <li>Identifier le fichier source.</li>
+              <li>Extraire les idees fortes.</li>
+              <li>Definir public, usage et format.</li>
+              <li>Produire un brief editorial.</li>
+            </ul>
+          </article>
+          <article class="atelier">
+            <h3>2. Visualiser</h3>
+            <ul>
+              <li>Creer une fiche visuelle.</li>
+              <li>Preparer le prompt image.</li>
+              <li>Stabiliser composition et lisibilite.</li>
+              <li>Produire un prototype 3 pages.</li>
+            </ul>
+          </article>
+          <article class="atelier">
+            <h3>3. Publier</h3>
+            <ul>
+              <li>Structurer les pages ebook.</li>
+              <li>Preparer EPUB/PDF avec Calibre.</li>
+              <li>Renseigner metadata KDP.</li>
+              <li>Controler avant diffusion.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="affiches" class="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Affiches de campagne</h2>
+          <p>Les visuels servent a la landing page, aux reseaux sociaux, a la presentation et aux supports de rappel.</p>
+        </div>
+        <div class="poster-grid">
+          <figure>
+            <img src="assets/affiches/affiche-01-webinaire.png" alt="Affiche webinaire 3">
+            <figcaption>Annonce generale du Webinaire 3.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/affiches/affiche-02-skills.png" alt="Affiche Skills IA">
+            <figcaption>Positionnement Skills IA.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/affiches/affiche-03-rejoindre.png" alt="Affiche rejoindre la communaute">
+            <figcaption>Invitation a rejoindre la communaute.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/affiches/affiche-04-programme.png" alt="Affiche programme du webinaire">
+            <figcaption>Programme du webinaire.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/affiches/affiche-05-atelier-edition.png" alt="Affiche atelier Skill Edition">
+            <figcaption>Atelier pratique Skills Edition.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/affiches/affiche-06-ln-ia-edition.png" alt="Affiche LN-IA Skill Edition">
+            <figcaption>Visuel principal LN-IA Skill Edition.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/affiches/affiche-07-liste-skills-ia.png" alt="Affiche liste des Skills IA">
+            <figcaption>Liste non exhaustive des Skills IA a explorer avec la communaute.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap deliverables">
+        <div class="quote">Un Skill IA transforme une methode en outil. Un calibre transforme une idee en edition.</div>
+        <div class="deliverable-list">
+          <div><strong>Guide</strong>Document pedagogique structure.</div>
+          <div><strong>Visuel</strong>Affiche, fiche et couverture.</div>
+          <div><strong>Ebook</strong>Base EPUB/PDF et Kindle.</div>
+          <div><strong>Data</strong>JSON, metadata et checklist.</div>
+          <div><strong>Prompts</strong>Prompts maitres reutilisables.</div>
+          <div><strong>Release</strong>Pack versionnable et ameliorable.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>LAB-NUMERIQUE-IA / LN-IA</span>
+      <span>Webinaire 3 - Skills Edition - Mardi 19 mai 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
+
